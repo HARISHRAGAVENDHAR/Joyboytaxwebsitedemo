@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyboy Tax Solutions - Simplifying Your Taxes</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #185FA5; --blue-light: #E6F1FB; --blue-mid: #378ADD; --blue-dark: #0C447C;
+    --teal: #0F6E56; --teal-light: #E1F5EE; --teal-mid: #1D9E75;
+    --gray-50: #F8F9FA; --gray-100: #F1F3F5; --gray-200: #E9ECEF; --gray-400: #868E96;
+    --gray-600: #495057; --gray-800: #212529;
+    --amber: #BA7517; --amber-light: #FAEEDA;
+    --green: #3B6D11; --green-light: #EAF3DE; --green-mid: #639922;
+    --red: #A32D2D; --red-light: #FCEBEB;
+    --white: #ffffff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.12);
+    --radius: 10px; --radius-lg: 16px;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--gray-800); background: var(--white); line-height: 1.6; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav { background: var(--white); border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 8px rgba(0,0,0,0.06); }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 40px; height: 40px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .logo-icon svg { width: 22px; height: 22px; fill: white; }
+  .logo-text { font-size: 18px; font-weight: 700; color: var(--blue-dark); letter-spacing: -0.3px; }
+  .logo-sub { font-size: 11px; color: var(--gray-400); display: block; margin-top: -3px; }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links a { padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--gray-600); transition: background 0.15s, color 0.15s; }
+  .nav-links a:hover, .nav-links a.active { background: var(--blue-light); color: var(--blue); }
+  .nav-cta { background: var(--blue); color: white !important; border-radius: 8px !important; padding: 8px 18px !important; }
+  .nav-cta:hover { background: var(--blue-dark) !important; color: white !important; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #042C53 0%, #185FA5 60%, #378ADD 100%); color: white; padding: 80px 24px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-inner { max-width: 760px; margin: 0 auto; position: relative; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.9); font-size: 13px; padding: 5px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero h1 { font-size: 46px; font-weight: 800; line-height: 1.15; margin-bottom: 18px; letter-spacing: -1px; }
+  .hero h1 span { color: #7BC8F6; }
+  .hero p { font-size: 18px; color: rgba(255,255,255,0.82); max-width: 600px; margin: 0 auto 36px; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: white; color: var(--blue-dark); font-weight: 600; padding: 13px 28px; border-radius: 10px; font-size: 15px; cursor: pointer; border: none; transition: transform 0.15s, box-shadow 0.15s; box-shadow: var(--shadow); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .btn-outline { background: transparent; color: white; font-weight: 600; padding: 12px 28px; border-radius: 10px; font-size: 15px; cursor: pointer; border: 2px solid rgba(255,255,255,0.5); transition: all 0.15s; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+  .hero-stats { display: flex; gap: 40px; justify-content: center; margin-top: 52px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.15); flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 32px; font-weight: 800; color: white; }
+  .stat-lbl { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+
+  /* CONTAINER */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 72px 24px; }
+  .section-sm { padding: 48px 24px; }
+  .section-title { text-align: center; margin-bottom: 48px; }
+  .section-title h2 { font-size: 34px; font-weight: 700; color: var(--gray-800); letter-spacing: -0.5px; }
+  .section-title p { font-size: 17px; color: var(--gray-400); margin-top: 10px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .tag { display: inline-block; background: var(--blue-light); color: var(--blue); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* SERVICES GRID */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+  .service-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 28px; transition: box-shadow 0.2s, transform 0.2s; }
+  .service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .service-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 24px; }
+  .service-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .service-card p { font-size: 14px; color: var(--gray-400); line-height: 1.6; }
+  .service-items { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .service-item { font-size: 12px; background: var(--gray-100); color: var(--gray-600); padding: 3px 10px; border-radius: 20px; }
+
+  /* WHY CHOOSE US */
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .why-card { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 24px; text-align: center; }
+  .why-icon { font-size: 32px; margin-bottom: 12px; }
+  .why-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .why-card p { font-size: 13px; color: var(--gray-400); }
+
+  /* TESTIMONIALS */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+  .testimonial-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 28px; position: relative; }
+  .testimonial-card::before { content: '"'; position: absolute; top: 16px; right: 20px; font-size: 60px; color: var(--blue-light); font-family: Georgia, serif; line-height: 1; }
+  .stars { color: #F5A623; margin-bottom: 12px; font-size: 16px; }
+  .testimonial-card p { font-size: 15px; color: var(--gray-600); line-height: 1.7; margin-bottom: 16px; }
+  .testimonial-author { display: flex; align-items: center; gap: 10px; }
+  .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
+  .author-name { font-size: 14px; font-weight: 600; }
+  .author-role { font-size: 12px; color: var(--gray-400); }
+
+  /* CTA BANNER */
+  .cta-banner { background: var(--blue); color: white; border-radius: var(--radius-lg); padding: 52px 40px; text-align: center; max-width: 900px; margin: 0 auto; }
+  .cta-banner h2 { font-size: 30px; font-weight: 700; margin-bottom: 12px; }
+  .cta-banner p { font-size: 17px; opacity: 0.85; margin-bottom: 28px; }
+
+  /* ABOUT */
+  .about-hero { background: var(--blue-light); padding: 60px 24px; text-align: center; }
+  .about-hero h1 { font-size: 38px; font-weight: 700; color: var(--blue-dark); }
+  .about-hero p { font-size: 18px; color: var(--gray-600); margin-top: 12px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .about-body { max-width: 1100px; margin: 0 auto; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  @media(max-width: 768px) { .about-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 30px; } }
+  .about-text h2 { font-size: 28px; font-weight: 700; margin-bottom: 16px; color: var(--gray-800); }
+  .about-text p { font-size: 16px; color: var(--gray-600); margin-bottom: 14px; line-height: 1.75; }
+  .mvv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  @media(max-width: 640px) { .mvv-grid { grid-template-columns: 1fr; } }
+  .mvv-card { border-radius: var(--radius-lg); padding: 28px; }
+  .mvv-card.mission { background: var(--blue-light); }
+  .mvv-card.vision { background: var(--teal-light); }
+  .mvv-card.values { background: var(--amber-light); }
+  .mvv-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .mvv-card p, .mvv-card ul { font-size: 14px; color: var(--gray-600); }
+  .mvv-card ul { padding-left: 16px; }
+  .mvv-card li { margin-bottom: 4px; }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+  .team-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 28px; text-align: center; }
+  .team-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--blue); color: white; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .team-card h4 { font-size: 16px; font-weight: 600; }
+  .team-card p { font-size: 13px; color: var(--gray-400); margin-top: 4px; }
+
+  /* SERVICES PAGE */
+  .services-hero { background: var(--gray-50); padding: 56px 24px; text-align: center; border-bottom: 1px solid var(--gray-200); }
+  .services-hero h1 { font-size: 38px; font-weight: 700; }
+  .services-hero p { font-size: 17px; color: var(--gray-400); margin-top: 10px; }
+  .services-section { max-width: 1200px; margin: 0 auto; }
+  .services-category { margin-bottom: 52px; }
+  .services-category h2 { font-size: 22px; font-weight: 700; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--blue-light); display: flex; align-items: center; gap: 10px; }
+  .services-cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .svc-item { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 18px 20px; display: flex; align-items: flex-start; gap: 12px; transition: box-shadow 0.15s; }
+  .svc-item:hover { box-shadow: var(--shadow); }
+  .svc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue-mid); margin-top: 5px; flex-shrink: 0; }
+  .svc-item span { font-size: 14px; font-weight: 500; color: var(--gray-800); }
+
+  /* PRICING */
+  .pricing-hero { background: var(--gray-50); padding: 56px 24px; text-align: center; border-bottom: 1px solid var(--gray-200); }
+  .pricing-hero h1 { font-size: 38px; font-weight: 700; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .pricing-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 32px; position: relative; }
+  .pricing-card.featured { border: 2px solid var(--blue); }
+  .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--blue); color: white; font-size: 12px; font-weight: 600; padding: 4px 16px; border-radius: 20px; white-space: nowrap; }
+  .pricing-icon { font-size: 36px; margin-bottom: 12px; }
+  .pricing-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .pricing-card .price { font-size: 32px; font-weight: 800; color: var(--blue); margin: 12px 0; }
+  .pricing-card .price span { font-size: 14px; font-weight: 400; color: var(--gray-400); }
+  .pricing-features { list-style: none; margin: 20px 0; }
+  .pricing-features li { font-size: 14px; color: var(--gray-600); padding: 7px 0; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; gap: 8px; }
+  .pricing-features li::before { content: '✓'; color: var(--green-mid); font-weight: 700; }
+  .btn-book { width: 100%; padding: 12px; border-radius: var(--radius); font-size: 15px; font-weight: 600; cursor: pointer; border: none; margin-top: 8px; transition: all 0.15s; }
+  .btn-book-primary { background: var(--blue); color: white; }
+  .btn-book-primary:hover { background: var(--blue-dark); }
+  .btn-book-outline { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .btn-book-outline:hover { background: var(--blue-light); }
+  .pricing-note { text-align: center; margin-top: 28px; font-size: 14px; color: var(--gray-400); }
+
+  /* CONTACT */
+  .contact-hero { background: var(--blue); color: white; padding: 56px 24px; text-align: center; }
+  .contact-hero h1 { font-size: 38px; font-weight: 700; }
+  .contact-hero p { font-size: 17px; opacity: 0.85; margin-top: 10px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; max-width: 1100px; margin: 0 auto; }
+  @media(max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-info h2 { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+  .contact-item { display: flex; gap: 14px; margin-bottom: 22px; }
+  .contact-item-icon { width: 44px; height: 44px; background: var(--blue-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .contact-item h4 { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+  .contact-item p { font-size: 14px; color: var(--gray-400); margin-top: 2px; }
+  .contact-form { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow); }
+  .contact-form h2 { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gray-600); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; border: 1px solid var(--gray-200); border-radius: 8px; padding: 10px 14px; font-size: 14px; color: var(--gray-800); background: var(--white); transition: border-color 0.15s, box-shadow 0.15s; outline: none; font-family: inherit; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue-mid); box-shadow: 0 0 0 3px rgba(55,138,221,0.12); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .btn-submit { width: 100%; background: var(--blue); color: white; padding: 13px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: background 0.15s; margin-top: 6px; }
+  .btn-submit:hover { background: var(--blue-dark); }
+  .form-success { display: none; background: var(--green-light); border: 1px solid #C0DD97; border-radius: 10px; padding: 20px; text-align: center; color: var(--green); font-weight: 500; font-size: 15px; }
+
+  /* FAQ */
+  .faq-hero { background: var(--gray-50); padding: 56px 24px; text-align: center; border-bottom: 1px solid var(--gray-200); }
+  .faq-hero h1 { font-size: 38px; font-weight: 700; }
+  .faq-list { max-width: 800px; margin: 0 auto; }
+  .faq-item { border: 1px solid var(--gray-200); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--gray-800); transition: background 0.15s; }
+  .faq-q:hover { background: var(--gray-50); }
+  .faq-q .faq-arrow { font-size: 12px; color: var(--blue); transition: transform 0.2s; flex-shrink: 0; }
+  .faq-a { display: none; padding: 0 22px 18px; font-size: 14px; color: var(--gray-600); line-height: 1.75; border-top: 1px solid var(--gray-100); padding-top: 14px; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  /* FOOTER */
+  footer { background: var(--gray-800); color: rgba(255,255,255,0.8); padding: 56px 24px 24px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  @media(max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.55); margin-top: 14px; line-height: 1.7; }
+  .footer-col h4 { font-size: 14px; font-weight: 700; color: white; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.55); margin-bottom: 8px; transition: color 0.15s; cursor: pointer; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.4); }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn { width: 34px; height: 34px; background: rgba(255,255,255,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: background 0.15s; cursor: pointer; }
+  .social-btn:hover { background: rgba(255,255,255,0.16); }
+
+  /* MISC */
+  .bg-alt { background: var(--gray-50); }
+  .divider { border: none; border-top: 1px solid var(--gray-200); margin: 0; }
+  .info-band { background: var(--blue); color: white; text-align: center; padding: 14px 24px; font-size: 14px; }
+  .info-band a { color: white; font-weight: 600; margin-left: 8px; }
+  .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; max-width: 1000px; margin: 0 auto; }
+  .process-step { text-align: center; padding: 28px 20px; position: relative; }
+  .process-step:not(:last-child)::after { content: '→'; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--gray-200); }
+  .step-num { width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: white; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .process-step h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .process-step p { font-size: 13px; color: var(--gray-400); }
+</style>
+</head>
+<body>
+
+<div class="info-band">
+  📞 Quick Tax Help — Call us: +91 98765 43210 <a onclick="showPage('contact')" style="cursor:pointer">Get Free Consultation →</a>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')" style="cursor:pointer">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <span class="logo-text">Joyboy Tax</span>
+        <span class="logo-sub">Solutions</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a onclick="showPage('about')" id="nav-about">About</a>
+      <a onclick="showPage('services')" id="nav-services">Services</a>
+      <a onclick="showPage('pricing')" id="nav-pricing">Pricing</a>
+      <a onclick="showPage('faq')" id="nav-faq">FAQ</a>
+      <a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Contact Us</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================== HOME PAGE ======================== -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Trusted by 5,000+ clients across India</div>
+      <h1>Simplifying Your Taxes,<br><span>Maximizing Your Savings</span></h1>
+      <p>Reliable, affordable, and expert tax solutions for individuals, startups, and businesses across India.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Get Free Consultation</button>
+        <button class="btn-outline" onclick="showPage('services')">Explore Services</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">5,000+</div><div class="stat-lbl">Happy Clients</div></div>
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-lbl">Years Experience</div></div>
+        <div class="stat"><div class="stat-num">99%</div><div class="stat-lbl">Accuracy Rate</div></div>
+        <div class="stat"><div class="stat-num">₹2Cr+</div><div class="stat-lbl">Tax Saved</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Short -->
+  <section class="section">
+    <div class="container">
+      <div style="text-align:center; max-width: 720px; margin: 0 auto;">
+        <div class="tag">About Us</div>
+        <h2 style="font-size:30px; font-weight:700; margin-bottom:16px;">Your Trusted Tax Partner</h2>
+        <p style="font-size:17px; color:var(--gray-400); line-height:1.8;">Joyboy Tax Solutions is your trusted partner for all tax-related services. We specialize in income tax filing, GST compliance, business registration, and financial advisory — all under one roof.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section bg-alt">
+    <div class="container">
+      <div class="section-title">
+        <div class="tag">What We Offer</div>
+        <h2>Our Core Services</h2>
+        <p>Comprehensive tax and compliance solutions tailored for every need</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon" style="background:#E6F1FB; font-size:26px;">📄</div>
+          <h3>Income Tax Filing</h3>
+          <p>Expert ITR filing for individuals, salaried employees, and businesses with maximum deductions.</p>
+          <div class="service-items"><span class="service-item">ITR-1 to ITR-6</span><span class="service-item">Tax Planning</span><span class="service-item">Notice Handling</span></div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#E1F5EE; font-size:26px;">🧾</div>
+          <h3>GST Services</h3>
+          <p>End-to-end GST registration, monthly/quarterly return filing, and compliance advisory.</p>
+          <div class="service-items"><span class="service-item">Registration</span><span class="service-item">Return Filing</span><span class="service-item">Consultation</span></div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#FAEEDA; font-size:26px;">🏢</div>
+          <h3>Business Registration</h3>
+          <p>From proprietorship to Private Limited Company — quick and hassle-free registration.</p>
+          <div class="service-items"><span class="service-item">Pvt Ltd</span><span class="service-item">LLP</span><span class="service-item">OPC</span><span class="service-item">Partnership</span></div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#FBEAF0; font-size:26px;">📊</div>
+          <h3>Accounting Services</h3>
+          <p>Accurate bookkeeping, financial statements, and balance sheet preparation for all businesses.</p>
+          <div class="service-items"><span class="service-item">Bookkeeping</span><span class="service-item">P&L</span><span class="service-item">Balance Sheet</span></div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#EAF3DE; font-size:26px;">👥</div>
+          <h3>TDS & Payroll</h3>
+          <p>Timely TDS filing, salary processing, and statutory compliance management.</p>
+          <div class="service-items"><span class="service-item">TDS Filing</span><span class="service-item">Payroll</span><span class="service-item">Compliance</span></div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#EEEDFE; font-size:26px;">🔐</div>
+          <h3>Other Services</h3>
+          <p>PAN card, TAN registration, Digital Signature Certificate (DSC), and more.</p>
+          <div class="service-items"><span class="service-item">PAN Card</span><span class="service-item">DSC</span><span class="service-item">TAN</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <div class="tag">How It Works</div>
+        <h2>Simple 4-Step Process</h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <h4>Consult</h4>
+          <p>Free consultation to understand your needs</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <h4>Documents</h4>
+          <p>Share required documents securely</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <h4>Processing</h4>
+          <p>Our experts handle everything</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <h4>Done!</h4>
+          <p>Filing completed & confirmation shared</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section bg-alt">
+    <div class="container">
+      <div class="section-title">
+        <div class="tag">Why Us</div>
+        <h2>Why Choose Joyboy Tax Solutions?</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">🎓</div><h4>Experienced Professionals</h4><p>Chartered accountants & tax experts with 10+ years of experience</p></div>
+        <div class="why-card"><div class="why-icon">💰</div><h4>Affordable Pricing</h4><p>Transparent pricing with no hidden charges</p></div>
+        <div class="why-card"><div class="why-icon">⚡</div><h4>Fast & Accurate</h4><p>Quick turnaround with 99% accuracy in filings</p></div>
+        <div class="why-card"><div class="why-icon">✅</div><h4>100% Compliance</h4><p>Stay fully compliant with all government regulations</p></div>
+        <div class="why-card"><div class="why-icon">🤝</div><h4>Personal Consultation</h4><p>Dedicated advisor for every client's unique needs</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <div class="tag">Client Reviews</div>
+        <h2>What Our Clients Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>Excellent service and quick response. They handled my income tax filing perfectly and even helped me save more tax through legal deductions. Highly recommended!</p>
+          <div class="testimonial-author"><div class="author-avatar">RK</div><div><div class="author-name">Rahul Kumar</div><div class="author-role">Software Engineer, Chennai</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>Very professional team. They helped me register my startup and set up GST — the whole process was smooth and hassle-free. Will definitely use again!</p>
+          <div class="testimonial-author"><div class="author-avatar">PM</div><div><div class="author-name">Priya Menon</div><div class="author-role">Business Owner, Coimbatore</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>Outstanding tax planning advice! They saved my business significant taxes legally. The team is knowledgeable, responsive, and genuinely cares about clients.</p>
+          <div class="testimonial-author"><div class="author-avatar">AS</div><div><div class="author-name">Arjun Sharma</div><div class="author-role">Entrepreneur, Bangalore</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-alt">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Need help with taxes?</h2>
+        <p>Let our experts handle it for you — fast, accurate, and affordable.</p>
+        <button class="btn-primary" onclick="showPage('contact')">Get Free Consultation Today</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ======================== ABOUT PAGE ======================== -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="tag">Who We Are</div>
+    <h1>About Joyboy Tax Solutions</h1>
+    <p>A professional tax consulting firm dedicated to making taxation simple, transparent, and affordable for everyone.</p>
+  </div>
+
+  <section class="section">
+    <div class="about-body container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Our Story</h2>
+          <p>Joyboy Tax Solutions was founded with a single mission — to make taxation accessible and stress-free for individuals and businesses across India. We understand that navigating India's complex tax landscape can be overwhelming, and that's exactly why we exist.</p>
+          <p>With a team of experienced chartered accountants, tax consultants, and financial advisors, we have been helping thousands of clients achieve full compliance while maximizing their savings since 2014.</p>
+          <p>From a salaried individual filing their first ITR to an enterprise managing complex GST workflows, we provide personalized solutions that fit every need and budget.</p>
+        </div>
+        <div style="background:var(--blue-light); border-radius:var(--radius-lg); padding:40px; display:flex; flex-direction:column; justify-content:center; gap:24px;">
+          <div style="display:flex; gap:16px; align-items:center;">
+            <div style="width:56px; height:56px; background:var(--blue); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">🏆</div>
+            <div><div style="font-size:28px; font-weight:800; color:var(--blue-dark);">10+ Years</div><div style="font-size:14px; color:var(--gray-600);">of Expert Tax Service</div></div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center;">
+            <div style="width:56px; height:56px; background:var(--teal-mid); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">👥</div>
+            <div><div style="font-size:28px; font-weight:800; color:var(--teal);">5,000+</div><div style="font-size:14px; color:var(--gray-600);">Satisfied Clients Served</div></div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center;">
+            <div style="width:56px; height:56px; background:var(--amber); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;">📍</div>
+            <div><div style="font-size:28px; font-weight:800; color:var(--amber);">Chennai</div><div style="font-size:14px; color:var(--gray-600);">Based, Serving Pan India</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mvv-grid">
+        <div class="mvv-card mission">
+          <h3 style="color:var(--blue-dark);">🎯 Our Mission</h3>
+          <p>To provide transparent, reliable, and affordable tax solutions that empower individuals and businesses to achieve financial compliance with confidence.</p>
+        </div>
+        <div class="mvv-card vision">
+          <h3 style="color:var(--teal);">👁 Our Vision</h3>
+          <p>To become the most trusted financial and tax advisory partner for millions of individuals and businesses across India.</p>
+        </div>
+        <div class="mvv-card values">
+          <h3 style="color:var(--amber);">💎 Our Values</h3>
+          <ul>
+            <li>Integrity in every service</li>
+            <li>Transparency in pricing</li>
+            <li>Client-first approach</li>
+            <li>Professional excellence</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="container">
+      <div class="section-title"><div class="tag">Our Team</div><h2>Meet Our Experts</h2></div>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-avatar">RJ</div><h4>Rajesh Joyboy</h4><p>CA, Founder & CEO</p><p style="font-size:12px;color:var(--gray-400);margin-top:6px;">15+ years in Tax & Finance</p></div>
+        <div class="team-card"><div class="team-avatar" style="background:var(--teal-mid);">SM</div><h4>Sunita Menon</h4><p>Senior Tax Consultant</p><p style="font-size:12px;color:var(--gray-400);margin-top:6px;">GST & Income Tax Expert</p></div>
+        <div class="team-card"><div class="team-avatar" style="background:var(--amber);">AK</div><h4>Ajith Kumar</h4><p>Business Advisor</p><p style="font-size:12px;color:var(--gray-400);margin-top:6px;">Company Registration Specialist</p></div>
+        <div class="team-card"><div class="team-avatar" style="background:#D4537E;">PP</div><h4>Priya Patel</h4><p>Accounts Manager</p><p style="font-size:12px;color:var(--gray-400);margin-top:6px;">Bookkeeping & Payroll Expert</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================== SERVICES PAGE ======================== -->
+<div id="page-services" class="page">
+  <div class="services-hero">
+    <div class="tag">Our Services</div>
+    <h1>Comprehensive Tax & Compliance Services</h1>
+    <p>Everything your business and personal finance needs — under one roof</p>
+  </div>
+
+  <section class="section">
+    <div class="services-section container">
+
+      <div class="services-category">
+        <h2><span style="font-size:24px;">📄</span> Income Tax Services</h2>
+        <div class="services-cat-grid">
+          <div class="svc-item"><div class="svc-dot"></div><span>ITR Filing for Salaried Individuals</span></div>
+          <div class="svc-item"><div class="svc-dot"></div><span>Business Income Tax Return</span></div>
+          <div class="svc-item"><div class="svc-dot"></div><span>Tax Planning & Advisory</span></div>
+          <div class="svc-item"><div class="svc-dot"></div><span>Income Tax Notice Handling</span></div>
+          <div class="svc-item"><div class="svc-dot"></div><span>Capital Gains Tax Filing</span></div>
+          <div class="svc-item"><div class="svc-dot"></div><span>NRI Tax Filing</span></div>
+        </div>
+      </div>
+
+      <div class="services-category">
+        <h2><span style="font-size:24px;">🧾</span> GST Services</h2>
+        <div class="services-cat-grid">
+          <div class="svc-item"><div class="svc-dot" style="background:var(--teal-mid)"></div><span>New GST Registration</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:var(--teal-mid)"></div><span>Monthly / Quarterly GST Return Filing</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:var(--teal-mid)"></div><span>GST Annual Return (GSTR-9)</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:var(--teal-mid)"></div><span>GST Consultation & Advisory</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:var(--teal-mid)"></div><span>GST Reconciliation</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:var(--teal-mid)"></div><span>GST Notice & Compliance</span></div>
+        </div>
+      </div>
+
+      <div class="services-category">
+        <h2><span style="font-size:24px;">🏢</span> Business Registration</h2>
+        <div class="services-cat-grid">
+          <div class="svc-item"><div class="svc-dot" style="background:var(--amber)"></div><span>Sole Proprietorship</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:var(--amber)"></div><span>Partnership Firm Registration</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:var(--amber)"></div><span>LLP Registration</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:var(--amber)"></div><span>Private Limited Company</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:var(--amber)"></div><span>One Person Company (OPC)</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:var(--amber)"></div><span>MSME / Udyam Registration</span></div>
+        </div>
+      </div>
+
+      <div class="services-category">
+        <h2><span style="font-size:24px;">📊</span> Accounting Services</h2>
+        <div class="services-cat-grid">
+          <div class="svc-item"><div class="svc-dot" style="background:#D4537E"></div><span>Monthly Bookkeeping</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#D4537E"></div><span>Profit & Loss Statement</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#D4537E"></div><span>Balance Sheet Preparation</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#D4537E"></div><span>Bank Reconciliation</span></div>
+        </div>
+      </div>
+
+      <div class="services-category">
+        <h2><span style="font-size:24px;">👥</span> TDS & Payroll Services</h2>
+        <div class="services-cat-grid">
+          <div class="svc-item"><div class="svc-dot" style="background:#639922"></div><span>TDS Return Filing (24Q / 26Q)</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#639922"></div><span>Monthly Salary Processing</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#639922"></div><span>PF & ESI Compliance</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#639922"></div><span>Form 16 Generation</span></div>
+        </div>
+      </div>
+
+      <div class="services-category">
+        <h2><span style="font-size:24px;">🔐</span> Other Services</h2>
+        <div class="services-cat-grid">
+          <div class="svc-item"><div class="svc-dot" style="background:#7F77DD"></div><span>PAN Card Application</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#7F77DD"></div><span>TAN Registration</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#7F77DD"></div><span>Digital Signature Certificate (DSC)</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#7F77DD"></div><span>Trade License</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#7F77DD"></div><span>Import Export Code (IEC)</span></div>
+          <div class="svc-item"><div class="svc-dot" style="background:#7F77DD"></div><span>Trademark Registration</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================== PRICING PAGE ======================== -->
+<div id="page-pricing" class="page">
+  <div class="pricing-hero">
+    <div class="tag">Transparent Pricing</div>
+    <h1>Simple, Affordable Plans</h1>
+    <p style="color:var(--gray-400); margin-top:10px; font-size:17px;">No hidden charges. No surprises. Just honest pricing.</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title"><div class="tag">Income Tax</div><h2>Income Tax Filing Plans</h2></div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-icon">👤</div>
+          <h3>Salaried Individual</h3>
+          <p style="font-size:14px; color:var(--gray-400); margin-top:4px;">For salaried employees with Form 16</p>
+          <div class="price">₹499 <span>onwards</span></div>
+          <ul class="pricing-features">
+            <li>ITR-1 Filing (Sahaj)</li>
+            <li>Form 16 Processing</li>
+            <li>Basic Deductions (80C, 80D)</li>
+            <li>Acknowledgment within 24 hrs</li>
+          </ul>
+          <button class="btn-book btn-book-outline" onclick="showPage('contact')">Book Now</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <div class="pricing-icon">💼</div>
+          <h3>Business / Freelancer</h3>
+          <p style="font-size:14px; color:var(--gray-400); margin-top:4px;">For self-employed & business owners</p>
+          <div class="price">₹1,499 <span>onwards</span></div>
+          <ul class="pricing-features">
+            <li>ITR-3 / ITR-4 Filing</li>
+            <li>Business Income Computation</li>
+            <li>All Deductions Included</li>
+            <li>Tax Planning Advisory</li>
+            <li>Notice Handling Support</li>
+          </ul>
+          <button class="btn-book btn-book-primary" onclick="showPage('contact')">Book Now</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-icon">🏢</div>
+          <h3>Company / LLP</h3>
+          <p style="font-size:14px; color:var(--gray-400); margin-top:4px;">For registered entities</p>
+          <div class="price">₹4,999 <span>onwards</span></div>
+          <ul class="pricing-features">
+            <li>ITR-5 / ITR-6 Filing</li>
+            <li>Audit Assistance</li>
+            <li>Tax Planning & Advisory</li>
+            <li>Balance Sheet Review</li>
+            <li>Priority Support</li>
+          </ul>
+          <button class="btn-book btn-book-outline" onclick="showPage('contact')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:72px;"><div class="tag">GST</div><h2>GST Filing Plans</h2></div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-icon">📋</div>
+          <h3>Monthly Filing</h3>
+          <div class="price">₹999 <span>/ month</span></div>
+          <ul class="pricing-features">
+            <li>GSTR-1 & GSTR-3B</li>
+            <li>Up to 50 transactions</li>
+            <li>Reconciliation</li>
+            <li>Filing Confirmation</li>
+          </ul>
+          <button class="btn-book btn-book-outline" onclick="showPage('contact')">Book Now</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="popular-badge">Best Value</div>
+          <div class="pricing-icon">📦</div>
+          <h3>Annual Package</h3>
+          <div class="price">₹4,999 <span>/ year</span></div>
+          <ul class="pricing-features">
+            <li>All Monthly Filings</li>
+            <li>GSTR-9 Annual Return</li>
+            <li>Unlimited Transactions</li>
+            <li>GST Advisory Included</li>
+            <li>Save ₹6,989 vs monthly</li>
+          </ul>
+          <button class="btn-book btn-book-primary" onclick="showPage('contact')">Book Now</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-icon">⚡</div>
+          <h3>GST Registration</h3>
+          <div class="price">₹1,499 <span>one-time</span></div>
+          <ul class="pricing-features">
+            <li>New GST Registration</li>
+            <li>Document Preparation</li>
+            <li>GSTIN in 3-5 Days</li>
+            <li>Post-Registration Support</li>
+          </ul>
+          <button class="btn-book btn-book-outline" onclick="showPage('contact')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:72px;"><div class="tag">Business</div><h2>Company Registration Plans</h2></div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-icon">🤝</div>
+          <h3>Proprietorship / Partnership</h3>
+          <div class="price">₹2,999 <span>onwards</span></div>
+          <ul class="pricing-features">
+            <li>Business Registration</li>
+            <li>PAN & TAN Application</li>
+            <li>GST Registration</li>
+            <li>Bank Account Assistance</li>
+          </ul>
+          <button class="btn-book btn-book-outline" onclick="showPage('contact')">Book Now</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <div class="pricing-icon">🏗</div>
+          <h3>Private Limited Company</h3>
+          <div class="price">₹5,999 <span>onwards</span></div>
+          <ul class="pricing-features">
+            <li>Company Incorporation</li>
+            <li>DIN & DSC for 2 Directors</li>
+            <li>MOA & AOA Drafting</li>
+            <li>PAN, TAN, GST Registration</li>
+            <li>Post-Incorporation Support</li>
+          </ul>
+          <button class="btn-book btn-book-primary" onclick="showPage('contact')">Book Now</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-icon">⚖️</div>
+          <h3>LLP Registration</h3>
+          <div class="price">₹4,999 <span>onwards</span></div>
+          <ul class="pricing-features">
+            <li>LLP Incorporation</li>
+            <li>LLP Agreement Drafting</li>
+            <li>DPIN for 2 Partners</li>
+            <li>PAN & GST Registration</li>
+          </ul>
+          <button class="btn-book btn-book-outline" onclick="showPage('contact')">Book Now</button>
+        </div>
+      </div>
+      <p class="pricing-note">* Prices are exclusive of government fees. Actual cost may vary based on complexity and documentation. Contact us for a custom quote.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ======================== FAQ PAGE ======================== -->
+<div id="page-faq" class="page">
+  <div class="faq-hero">
+    <div class="tag">FAQ</div>
+    <h1>Frequently Asked Questions</h1>
+    <p style="color:var(--gray-400); margin-top:10px; font-size:17px;">Quick answers to common questions about taxation and our services</p>
+  </div>
+
+  <section class="section">
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Who needs to file an income tax return in India?</span><span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Anyone with an annual income exceeding ₹2.5 lakh (₹3 lakh for senior citizens, ₹5 lakh for super senior citizens) must file an ITR. Also, individuals with foreign assets, high TDS deductions, or business income should file regardless of income level.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What documents are required for income tax filing?</span><span class="faq-arrow">▼</span></div>
+        <div class="faq-a">For salaried individuals: PAN Card, Aadhaar Card, Form 16 from employer, bank statements, and investment proof (80C, 80D etc.). For businesses: additionally GST returns, books of accounts, and audit reports if applicable.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What is GST and who needs to register?</span><span class="faq-arrow">▼</span></div>
+        <div class="faq-a">GST (Goods and Services Tax) is a unified indirect tax on goods and services. Businesses with annual turnover exceeding ₹40 lakh (₹20 lakh for services, ₹10 lakh for special category states) must mandatorily register for GST.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How long does ITR filing take?</span><span class="faq-arrow">▼</span></div>
+        <div class="faq-a">For salaried individuals with straightforward returns, we typically complete filing within 24 hours of receiving all documents. Business returns may take 2-3 working days depending on complexity.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What happens if I miss the ITR filing deadline?</span><span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Late filing incurs a penalty of ₹5,000 (₹1,000 for income below ₹5 lakh) under Section 234F. Additionally, interest under Section 234A is levied on unpaid taxes. We recommend filing on time to avoid these penalties.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How can I save income tax legally?</span><span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Key tax-saving options include: Section 80C (up to ₹1.5 lakh via PPF, ELSS, LIC etc.), Section 80D (health insurance premium), HRA exemption, home loan interest deduction (Section 24), and NPS contribution (80CCD). Our advisors can help you maximize these deductions.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What is TDS and how is it different from income tax?</span><span class="faq-arrow">▼</span></div>
+        <div class="faq-a">TDS (Tax Deducted at Source) is tax deducted at the point of income payment by the payer. Income tax is the total tax liability calculated on your total income. TDS is an advance payment toward your income tax liability, and any excess TDS can be claimed as a refund.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Do you offer services for NRIs?</span><span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Yes! We provide comprehensive NRI tax services including ITR filing for NRIs, DTAA advisory, repatriation of funds guidance, and FEMA compliance. Contact us for a personalized consultation.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How do I receive a tax refund?</span><span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Tax refunds are directly credited to your bank account linked with your PAN. Refunds typically take 2-6 weeks after filing and verification of the ITR. We track the refund status and keep you informed throughout the process.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What is the difference between Private Limited Company and LLP?</span><span class="faq-arrow">▼</span></div>
+        <div class="faq-a">A Private Limited Company has shareholders and directors, is suitable for raising investment, and has higher compliance requirements. An LLP (Limited Liability Partnership) has partners, is easier to manage, has lower compliance, but is not preferred for equity investment. We can advise you on the best structure for your business.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================== CONTACT PAGE ======================== -->
+<div id="page-contact" class="page">
+  <div class="contact-hero">
+    <div class="tag" style="background:rgba(255,255,255,0.2); color:white;">Get in Touch</div>
+    <h1>Contact Joyboy Tax Solutions</h1>
+    <p>We're here to help. Reach out for a free consultation!</p>
+  </div>
+
+  <section class="section">
+    <div class="contact-grid container">
+      <div class="contact-info">
+        <h2>We're Here to Help</h2>
+        <p style="font-size:15px; color:var(--gray-400); margin-bottom:28px;">Get a free consultation from our expert tax advisors. We'll respond within 2 hours during business hours.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div><h4>Phone / WhatsApp</h4><p>+91 98765 43210</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div><h4>Email</h4><p>info@joyboytaxsolutions.com</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div><h4>Office Location</h4><p>Chennai, Tamil Nadu, India</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div><h4>Business Hours</h4><p>Mon–Sat: 9:00 AM – 7:00 PM</p></div>
+        </div>
+        <div style="margin-top:28px; background:var(--blue-light); border-radius:var(--radius); padding:20px;">
+          <h4 style="font-size:15px; margin-bottom:10px; color:var(--blue-dark);">Why Consult Us?</h4>
+          <ul style="font-size:13px; color:var(--gray-600); padding-left:16px; line-height:2;">
+            <li>Free initial consultation</li>
+            <li>Expert CA & Tax professionals</li>
+            <li>Same-day document processing</li>
+            <li>100% confidentiality assured</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h2>Send Us a Message</h2>
+        <div id="form-success" class="form-success">✅ Thank you! We'll contact you within 2 hours during business hours.</div>
+        <div id="contact-form-fields">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name" id="cf-name"></div>
+            <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="+91 XXXXX XXXXX" id="cf-phone"></div>
+          </div>
+          <div class="form-group"><label>Email Address *</label><input type="email" placeholder="your@email.com" id="cf-email"></div>
+          <div class="form-group">
+            <label>Service Required</label>
+            <select id="cf-service">
+              <option value="">Select a service...</option>
+              <option>Income Tax Filing</option>
+              <option>GST Registration</option>
+              <option>GST Return Filing</option>
+              <option>Company Registration</option>
+              <option>Accounting Services</option>
+              <option>TDS & Payroll</option>
+              <option>Tax Planning</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your requirements..." id="cf-msg"></textarea></div>
+          <button class="btn-submit" onclick="submitForm()">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================== FOOTER ======================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:14px;">
+          <div class="logo-icon"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div><span class="logo-text" style="color:white;">Joyboy Tax Solutions</span></div>
+        </div>
+        <p>India's trusted tax and compliance partner. Simplifying taxes for individuals and businesses since 2014.</p>
+        <p style="margin-top:10px; font-size:13px; color:rgba(255,255,255,0.35);">Chennai, Tamil Nadu | GSTIN: 33XXXXXX</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a onclick="showPage('services')">Income Tax Filing</a>
+        <a onclick="showPage('services')">GST Services</a>
+        <a onclick="showPage('services')">Company Registration</a>
+        <a onclick="showPage('services')">Accounting</a>
+        <a onclick="showPage('services')">TDS & Payroll</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a onclick="showPage('about')">About Us</a>
+        <a onclick="showPage('pricing')">Pricing</a>
+        <a onclick="showPage('faq')">FAQ</a>
+        <a onclick="showPage('contact')">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a>+91 98765 43210</a>
+        <a>info@joyboytax.com</a>
+        <a>Chennai, Tamil Nadu</a>
+        <a>Mon–Sat: 9AM–7PM</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Joyboy Tax Solutions. All rights reserved. | Privacy Policy | Terms & Conditions</p>
+      <div class="footer-social">
+        <div class="social-btn">f</div>
+        <div class="social-btn">in</div>
+        <div class="social-btn">tw</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navEl = document.getElementById('nav-' + id);
+  if(navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleFaq(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+}
+
+function submitForm() {
+  const name = document.getElementById('cf-name').value.trim();
+  const phone = document.getElementById('cf-phone').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  if(!name || !phone || !email) {
+    alert('Please fill in your name, phone, and email.');
+    return;
+  }
+  document.getElementById('contact-form-fields').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
